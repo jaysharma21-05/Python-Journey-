@@ -1,0 +1,64 @@
+import sys 
+import random
+
+print("=" *45)
+print("        SECURITY ACCESS SYSTEM" .center(45))
+print("=" *45)
+
+correct_user ="admin"
+correct_pass ="cyber2026"
+max_attempts = 3
+attempts = 0
+
+while attempts < max_attempts:
+    user = input("Enter username: ")
+    password = input("Enter password: ")
+    attempts  = attempts + 1
+    
+    if user == correct_user and password == correct_pass:
+        print("Login successful! Access granted. " + user)
+        break
+    else:
+        remaining_attempts = max_attempts - attempts
+        if remaining_attempts > 0:
+            print(" Login Failed ! Incorrect username or password ." + remaining_attempts , +" attempts_left" )
+            
+if attempts == max_attempts and (user
+                                 != correct_user or password != correct_pass):
+    print("Maximum attempts reached. Access denied.")
+    sys.exit()
+    
+    
+print()  
+
+print("=" *45)
+print("    PORT CLASSIFIER".center(45))
+print("=" *45)
+
+for i in range(3):
+    port = int(input("Enter a port number (0-65535): "))
+    
+    if port < 0 or port > 65535:
+        print("Invalid port number. Please enter a number between 0 and 65535.")
+    elif port >= 0 and port <= 1023:
+        print("Port", port, "is a well-known port.")
+    elif port >= 1024 and port <= 49151:
+        print("Port", port, "is a registered port.")    
+        
+    elif port == 22:
+            print("SSH")
+    elif port == 23:
+            print("Telnet (INSECURE!)")
+    elif port == 80:
+            print("HTTP")
+    elif port == 443:
+            print("HTTPS")
+    else:
+            print("Unknown service")    
+else:
+        print("Port", port, "is a dynamic or private port.")
+                
+print()
+print("=" * 45)
+print("        Session Complete".center(45))
+print("=" * 45)            
